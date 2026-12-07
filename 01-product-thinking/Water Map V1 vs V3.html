@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water Map V1 vs V3</title>
+<meta name="claude:search" content="Side-by-side comparison of three AI-generated mindmaps for a water-tracking app, from a shallow prompt to a strategic one. Each map shows a central topic and its branches as cards, with strategic tensions highlighted in pink. Like a before-and-after lab worksheet for a product management course.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm lab worksheet, factual, built for a screenshot.
+   IDEA: a whiteboard mindmap photographed before and after the PM added framing.
+   PICTURE: the maps themselves: a central node with branch cards around it.
+   COLOUR and TYPE: ice ground, ink text, hot pink only for flagged tensions; Space Grotesk + Inter.
+   LAYOUT: tabs V1 · V2 · V3 · compare; compare puts V1 and V3 side by side. */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f3f8);--card:light-dark(#ffffff,#0c3242);--line:light-dark(#b9dbe6,#1d4b5c);--mute:light-dark(#3d5d69,#9fc3cf);--hot:#ff2e7e;--hotbg:light-dark(#ffe3ee,#3d1426)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1400px;margin:0 auto}
+h1{font:700 clamp(30px,4.2vw,46px)/1.05 "Space Grotesk",sans-serif;margin:0 0 10px;text-wrap:balance}
+.lede{max-width:68ch;color:var(--mute);margin:0 0 22px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tabs button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tabs button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start}
+.grid.one{grid-template-columns:minmax(0,1fr)}
+.map{background:color-mix(in srgb,var(--card) 55%,transparent);border-radius:18px;padding:20px}
+.head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.v{font:700 15px "Space Grotesk",sans-serif;background:var(--ink);color:var(--bg);border-radius:8px;padding:2px 10px}
+.prompt{font-size:13px;color:var(--mute);margin:0 0 16px;max-width:80ch}
+.stats{font-size:13px;color:var(--mute)}
+.root{display:inline-block;font:700 19px/1.2 "Space Grotesk",sans-serif;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;margin:0 0 16px}
+.branches{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;position:relative}
+.br{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;position:relative}
+.br::before{content:"";position:absolute;left:22px;top:-13px;height:12px;border-left:1.5px solid var(--line)}
+.br h3{font:700 15px/1.25 "Space Grotesk",sans-serif;margin:0 0 6px}
+.br ul{margin:0;padding-left:16px;font-size:13.5px;line-height:1.45}
+.br li{margin:2px 0}
+.br li.t{list-style:none;margin:8px 0 2px -16px;background:var(--hotbg);border-left:4px solid var(--hot);padding:6px 8px;border-radius:6px}
+.br li.t b{color:var(--hot)}
+.br.wide{grid-column:span 2}
+.note{font-size:13px;color:var(--mute);margin-top:22px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.br.wide{grid-column:auto}}
+</style>
+</head>
+<body>
+<main class="band">
+<h1>Same model, three prompts: noise into strategy</h1>
+<p class="lede">Lab 1 · Exercise 1. Each prompt was run word for word in its own fresh AI session. Pink cards are the strategic tensions V3 flagged for debate. V1 and V2 flag none.</p>
+<div class="tabs" role="tablist">
+<button role="tab" id="t-cmp" aria-selected="true" data-v="cmp">V1 vs V3</button>
+<button role="tab" id="t-1" aria-selected="false" data-v="1">V1 · Shallow</button>
+<button role="tab" id="t-2" aria-selected="false" data-v="2">V2 · Structured</button>
+<button role="tab" id="t-3" aria-selected="false" data-v="3">V3 · Strategic</button>
+</div>
+<div id="out" class="grid"></div>
+<p class="note">Content: AI-generated maps from the Lab 1 Guide prompts, abridged to their branches and first-level items. The full text is in strategic-map.md. Effort and impact in V3 are the AI's own rough calls, not measurements.</p>
+</main>
+<script>
+{
+const T='§';
+const maps={
+1:{title:'Water Tracking App',prompt:'Prompt 1 · "Create a mindmap for a water tracking app."',br:[
+['Users and goals',['Health-conscious habit builders','Athletes and active people','Office workers who forget','Pregnant or breastfeeding users','People with medical guidance','Older adults']],
+['Core features',['Logging intake','Daily goal','Reminders','Progress view']],
+['Engagement and motivation',['Streaks and badges','Challenges (solo, friends, team)','Virtual pet or plant that grows','Encouraging messages','Weekly summaries']],
+['Integrations',['Apple Health / Google Fit','Wearables','Smart bottles','Weather API','Fitness apps','Widgets and voice assistants']],
+['Design and UX',['Logging under 3 seconds','Water-level visual metaphor','Accessibility','Dark mode','Units and localization','One-minute onboarding']],
+['Monetization',['Freemium','Subscription or one-time unlock','Ads in free tier','Partnerships']],
+['Metrics',['Activation','Retention D1 / D7 / D30','DAU and logs per user','Days goal reached','Reminder response rate','Free-to-premium conversion','Churn and uninstalls']],
+['Technical',['iOS, Android, smartwatch','Offline, sync later','Cloud backup','Notification engine','Battery-efficient tasks','Analytics and A/B testing']],
+['Privacy and compliance',['GDPR, HIPAA-adjacent caution','Consent for sharing','Export and deletion','Not medical advice']],
+['Risks and challenges',['Notification fatigue','Logging fatigue','Inaccurate goals','Crowded market','Health-claim exposure']],
+['Competitors',['WaterMinder','Plant Nanny','Hydro Coach','Waterllama','HidrateSpark','Built-in health apps']],
+['Future ideas',['AI hydration coach','Camera / barcode logging','Tips tied to sleep and mood','Corporate wellness dashboards','Caregiver mode','Electrolytes and caffeine']]]},
+2:{title:'Water Intake Tracker (mobile app)',prompt:'Prompt 2 · "You are a product manager… Include features, user needs, and potential problems."',br:[
+['User needs',['Stay hydrated without thinking','Know how much is "enough"','Log drinks quickly','See progress, stay motivated','Goals by user type','Trust and privacy']],
+['Features',['Core tracking','Personalised goals','Smart reminders','Progress and motivation','Integrations (incl. optional smart bottle)','Insights','Accessibility and inclusion','Monetisation (to decide)']],
+['Potential problems and risks',['Engagement and retention','Notification fatigue','Data accuracy','Health and safety','Privacy and compliance','Market and competition','Technical','Business']]]},
+3:{title:'Hydration app for busy adults who forget',prompt:'Prompt 3 · "Senior PM at a health-tech startup… busy adults aged 25 to 40… JTBD, friction, effort vs impact, monetization, retention. Flag tensions."',br:[
+['1. Core jobs-to-be-done',['Functional: remind me at the right moment; log in under 2 seconds','Emotional: look after myself without another chore','Social: have my health basics sorted','Outcomes to test: energy, focus, fewer headaches',T+'Is hydration the job, or a means to energy and focus?']],
+['2. Friction in current behaviour',['Forgetting: meetings override thirst','Logging friction: too many steps','Reminder fatigue: bad timing, muted','Goal confusion: "8 glasses"?','No felt payoff','Real competition: doing nothing, a marked bottle, health apps']],
+['3. Features by effort vs impact',['Quick wins: widget one-tap logging, calendar-gap reminders, on-track signal','Big bets: context reminders, adaptive goal, passive logging','Fillers: themes, badges, weekly summary','Money pits: leaderboards, own smart bottle, nutrition',T+'Delight vs invisibility',T+'Logging accuracy vs effort']],
+['4. Monetisation with trade-offs',['Freemium subscription','One-time unlock','Advertising','B2B2C: employers, insurers','Brand and hardware partnerships','Health-data sales: rule it out',T+'Paywalling smart reminders may kill activation',T+'Consumer-first vs B2B-first']],
+['5. Retention risks and responses',['Novelty decay → anchor to routines','Notification fatigue → fewer, better-timed','Logging drift → forgiving logging','Streak breaks → freezes, weekly goals','No felt benefit → energy check-in','Life disruption → pause modes',T+'Is churn after habit formation failure or success?']],
+['Cross-cutting sprint questions',['Who exactly forgets?','What does success look like?','How much health framing is safe in the EU and UK?','Standalone app or a feature in existing ecosystems?']]]}
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const count=m=>{const t=m.br.reduce((n,b)=>n+b[1].filter(i=>i.startsWith(T)).length,0);return `${m.br.length} branches · ${t} tension${t===1?'':'s'} flagged`};
+const item=i=>i.startsWith(T)?`<li class="t"><b>Tension:</b> ${esc(i.slice(1))}</li>`:`<li>${esc(i)}</li>`;
+const render=k=>{const m=maps[k];const lbl={1:'V1',2:'V2',3:'V3'}[k];
+return `<section class="map"><div class="head"><span class="v">${lbl}</span><span class="stats">${count(m)}</span></div><p class="prompt">${esc(m.prompt)}</p><div class="root">${esc(m.title)}</div><div class="branches">${m.br.map(b=>`<div class="br"><h3>${esc(b[0])}</h3><ul>${b[1].map(item).join('')}</ul></div>`).join('')}</div></section>`};
+const out=document.getElementById('out');
+const show=v=>{out.className=v==='cmp'?'grid':'grid one';out.innerHTML=v==='cmp'?render(1)+render(3):render(v);
+document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===v)));
+try{localStorage.setItem('lab1tab',v)}catch(e){}};
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
+let start='cmp';try{start=localStorage.getItem('lab1tab')||'cmp'}catch(e){}
+show(['cmp','1','2','3'].includes(start)?start:'cmp');
+}
+</script>
+</body>
+</html>
