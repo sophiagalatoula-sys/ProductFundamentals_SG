@@ -1,7 +1,9 @@
 # Future State Journey: StreamLine Spotlight
 
 **Persona:** The Loyal Viewer Who Walks Away (built from UXR-01, with UXR-04 as the end state)
+
 **Strategy:** Restore & curate. Restore brand authority and win back users by prioritising human-led curation over mass-market scale.
+
 **Note:** This is a *designed* future state, not a research finding. Every stage traces back to a sourced pain point, but the stage behaviours and feelings are hypotheses to test.
 
 *Produced with AI (Module 2 Lab 2, Step 3) from the course's StreamLine sample data (UXR = user-research note, BUG = bug report); reviewed by me.*
@@ -10,35 +12,30 @@
 
 ## Visual Timeline
 
-A designed one-page version is in [journey-map.html](journey-map.html) (open it in a browser).
+![Future-state journey map: StreamLine Spotlight](journey-map.png)
+
+*Source page: [journey-map.html](journey-map.html) (open it in a browser; prints on one A4 landscape page).*
+
+**Flow at a glance:**
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph TODAY["TODAY · the workaround"]
         direction LR
-        T1["Opens app"] --> T2["Scrolls ~20 min"] --> T3["'Nothing I want'"] --> T4["Closes → DVD"]
-        T4 -.->|end state| T5["Cancels; watches a competitor's<br/>2 weekly picks"]
+        T1["Opens app"] --> T2["Scrolls ~20 min"] --> T3["'Nothing I want'"] --> T4["Closes → DVD"] -.->|end state| T5["Cancels; watches a competitor's<br/>2 weekly picks"]
     end
 
     subgraph SPOT["SPOTLIGHT · future state"]
         direction LR
-        S1["<b>1 · ARRIVE</b><br/>Opens app; Spotlight first<br/><i>Feels: relief, small finite set</i><br/>Fixes: 20-minute scroll<br/>UXR-01, UXR-12"]
-        S2["<b>2 · CHOOSE</b><br/>Reads curator's short reason<br/><i>Feels: confident, a human vouches</i><br/>Fixes: repetitive, genre-only recs<br/>UXR-02, BUG-1091"]
-        S3["<b>3 · WATCH</b><br/>Presses play tonight<br/><i>Feels: settled, no urge to leave</i><br/>Fixes: 'nothing I want' exit to the DVD<br/>UXR-01"]
-        S4["<b>4 · RETURN</b><br/>Returns when Spotlight refreshes<br/><i>Feels: anticipation, 'my place for film'</i><br/>Fixes: competitor's weekly curated email<br/>UXR-04"]
-        S1 --> S2 --> S3 --> S4
-        S4 -.->|refresh| S1
+        S1["<b>1 · ARRIVE</b><br/>Opens app; Spotlight first<br/><i>Feels: relief, small finite set</i><br/>Fixes: 20-minute scroll<br/>UXR-01, UXR-12"] --> S2["<b>2 · CHOOSE</b><br/>Reads curator's short reason<br/><i>Feels: confident, a human vouches</i><br/>Fixes: repetitive, genre-only recs<br/>UXR-02, BUG-1091"] --> S3["<b>3 · WATCH</b><br/>Presses play tonight<br/><i>Feels: settled, no urge to leave</i><br/>Fixes: 'nothing I want' exit to the DVD<br/>UXR-01<br/>⚠ Needs playback, sync and resume<br/>fixes (BUG-1042/1058/1061)"] --> S4["<b>4 · RETURN</b><br/>Returns when Spotlight refreshes<br/><i>Feels: anticipation, 'my place for film'</i><br/>Fixes: competitor's weekly curated email<br/>UXR-04"]
     end
 
-    W["⚠ Depends on playback, sync and<br/>resume fixes (BUG-1042/1058/1061)"] -.- S3
     TODAY ==> SPOT
 
     classDef today fill:#f6e2de,stroke:#b84a3a,color:#1b1d26;
     classDef stage fill:#fbefd9,stroke:#e8a33d,color:#1b1d26;
-    classDef warn fill:#fff7e6,stroke:#e8a33d,stroke-dasharray:4 3,color:#5c3d05;
     class T1,T2,T3,T4,T5 today;
     class S1,S2,S3,S4 stage;
-    class W warn;
 ```
 
 ---
@@ -81,4 +78,6 @@ flowchart LR
 - **"Why now" claims.** "Engagement is plateauing," "churn is rising" and "curated rivals are gaining ground" don't appear in the interviews or bug reports. *My note: they come from the StreamLine project brief, which the AI didn't see. They still need figures (Module 3).*
 - **This journey covers the first wave only (loyal viewers who are drifting).** The second wave, people like Tom who have already cancelled, would start from a win-back touchpoint outside the app, not from "opens the app." That needs its own Stage 1.
 - **Open design decisions:** how often Spotlight refreshes, how many films it holds, and the "minutes" decision target are not yet defined or validated.
+
+
 
