@@ -10,10 +10,6 @@
 
 ## Visual Timeline
 
-```
-FUTURE STATE JOURNEY: StreamLine Spotlight
-Persona: The Loyal Viewer Who Walks Away
-
 A designed one-page version is in [journey-map.html](journey-map.html) (open it in a browser).
 
 ```mermaid
@@ -46,7 +42,6 @@ flowchart LR
 ```
 
 ---
-
 
 ## The 4 Stages
 
@@ -86,3 +81,4 @@ flowchart LR
 - **"Why now" claims.** "Engagement is plateauing," "churn is rising" and "curated rivals are gaining ground" don't appear in the interviews or bug reports. *My note: they come from the StreamLine project brief, which the AI didn't see. They still need figures (Module 3).*
 - **This journey covers the first wave only (loyal viewers who are drifting).** The second wave, people like Tom who have already cancelled, would start from a win-back touchpoint outside the app, not from "opens the app." That needs its own Stage 1.
 - **Open design decisions:** how often Spotlight refreshes, how many films it holds, and the "minutes" decision target are not yet defined or validated.
+
