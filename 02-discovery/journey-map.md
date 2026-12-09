@@ -14,24 +14,39 @@
 FUTURE STATE JOURNEY: StreamLine Spotlight
 Persona: The Loyal Viewer Who Walks Away
 
-TODAY     Opens app -> scrolls ~20 min -> "nothing I want" -> closes -> DVD
-          End state: cancels, watches a competitor's 2 weekly picks (UXR-01, UXR-04)
+A designed one-page version is in [journey-map.html](journey-map.html) (open it in a browser).
 
-SPOTLIGHT [1] ARRIVE -------> [2] CHOOSE -------> [3] WATCH --------> [4] RETURN
-          |                   |                   |                   |
-Action    Opens app;          Reads curator's     Presses play        Returns when
-          Spotlight first     short reason        tonight             Spotlight refreshes
-Feels     Relief: small,      Confident: a        Settled: no urge    Anticipation:
-          finite set          human vouches       to leave            "my place for film"
-Fixes     20-minute scroll    Repetitive,         "Nothing I want"    Competitor's weekly
-                              genre-only recs     exit to the DVD     curated email
-Source    UXR-01, UXR-12      UXR-02, BUG-1091    UXR-01              UXR-04
-                                                  ^
-                                                  Depends on playback, sync and
-                                                  resume fixes (BUG-1042/1058/1061)
+```mermaid
+flowchart LR
+    subgraph TODAY["TODAY · the workaround"]
+        direction LR
+        T1["Opens app"] --> T2["Scrolls ~20 min"] --> T3["'Nothing I want'"] --> T4["Closes → DVD"]
+        T4 -.->|end state| T5["Cancels; watches a competitor's<br/>2 weekly picks"]
+    end
+
+    subgraph SPOT["SPOTLIGHT · future state"]
+        direction LR
+        S1["<b>1 · ARRIVE</b><br/>Opens app; Spotlight first<br/><i>Feels: relief, small finite set</i><br/>Fixes: 20-minute scroll<br/>UXR-01, UXR-12"]
+        S2["<b>2 · CHOOSE</b><br/>Reads curator's short reason<br/><i>Feels: confident, a human vouches</i><br/>Fixes: repetitive, genre-only recs<br/>UXR-02, BUG-1091"]
+        S3["<b>3 · WATCH</b><br/>Presses play tonight<br/><i>Feels: settled, no urge to leave</i><br/>Fixes: 'nothing I want' exit to the DVD<br/>UXR-01"]
+        S4["<b>4 · RETURN</b><br/>Returns when Spotlight refreshes<br/><i>Feels: anticipation, 'my place for film'</i><br/>Fixes: competitor's weekly curated email<br/>UXR-04"]
+        S1 --> S2 --> S3 --> S4
+        S4 -.->|refresh| S1
+    end
+
+    W["⚠ Depends on playback, sync and<br/>resume fixes (BUG-1042/1058/1061)"] -.- S3
+    TODAY ==> SPOT
+
+    classDef today fill:#f6e2de,stroke:#b84a3a,color:#1b1d26;
+    classDef stage fill:#fbefd9,stroke:#e8a33d,color:#1b1d26;
+    classDef warn fill:#fff7e6,stroke:#e8a33d,stroke-dasharray:4 3,color:#5c3d05;
+    class T1,T2,T3,T4,T5 today;
+    class S1,S2,S3,S4 stage;
+    class W warn;
 ```
 
 ---
+
 
 ## The 4 Stages
 
