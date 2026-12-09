@@ -14,7 +14,7 @@
 
 ![Future-state journey map: StreamLine Spotlight](journey-map.png)
 
-*Source page: [journey-map.html](journey-map.html) (open it in a browser; prints on one A4 landscape page).*
+*Live page: [journey-map.html on GitHub Pages](https://sophiagalatoula-sys.github.io/ProductFundamentals_SG/02-discovery/journey-map.html) (prints on one A4 landscape page).*
 
 **Flow at a glance:**
 
@@ -78,6 +78,4 @@ flowchart TB
 - **"Why now" claims.** "Engagement is plateauing," "churn is rising" and "curated rivals are gaining ground" don't appear in the interviews or bug reports. *My note: they come from the StreamLine project brief, which the AI didn't see. They still need figures (Module 3).*
 - **This journey covers the first wave only (loyal viewers who are drifting).** The second wave, people like Tom who have already cancelled, would start from a win-back touchpoint outside the app, not from "opens the app." That needs its own Stage 1.
 - **Open design decisions:** how often Spotlight refreshes, how many films it holds, and the "minutes" decision target are not yet defined or validated.
-
-
 
