@@ -6,12 +6,13 @@
 > Based on [qual + quant evidence], I believe that [solving X] for [persona] will result in [outcome], as measured by a [X%] change in [success metric]. I will protect [guardrail metric] and make a go/no-go decision after [decision window].
 
 ## Pre-work · Hypothesis check
-- **Role: who you are solving for (from Module 2):** _(not filled in)_
-- **Goal: what this user is ultimately trying to achieve:** _(not filled in)_
-- **Friction / moment of misery: the specific pain blocking their goal:** _(not filled in)_
-- **Current workaround: the external tool or manual process they rely on (Module 2):** _(not filled in)_
-- **Problem hook: your one-sentence framing of the business crisis (Module 1):** _(not filled in)_
-- **Value proposition: the outcome your initiative promised to deliver (Module 1):** _(not filled in)_
+- **Role, who you are solving for (from M2):** The Loyal Viewer Who Walks Away: a long-tenured, heavy viewer (14 years on StreamLine) who opens the app intending to watch something.
+- **Goal, what this user is ultimately trying to achieve:** To go from opening the app to watching something they'll actually enjoy, without the evening turning into a search.
+- **Friction / moment of misery, the specific pain blocking their goal:** They scroll for about twenty minutes across 15,000 titles, find "nothing I actually want", and close the app without watching (UXR-01).
+- **Current workaround, the external tool or manual process they rely on (M2):** Their own DVD collection. Where the pattern ends: cancelling and letting a competitor's weekly email choose two films for them (UXR-04).
+- **Problem Hook, your one-sentence framing of the business crisis (M1):** We must stop rising churn among our most loyal, high-value viewers, and the loss of StreamLine's authority as a place to discover film, by addressing the moment they scroll through 15,000 titles, give up, and leave to find something worth watching on Letterboxd, a critics' list or a friend's recommendation.
+- **Value Proposition, the outcome your initiative promised to deliver (M1):** A small, regularly refreshed selection chosen by human film curators, each film with a short reason to watch it, so viewers decide inside StreamLine in minutes.
+
 
 ## Read your data snapshots
 - **Funnel data: does it confirm your Module 2 friction point?:** _(not filled in)_
