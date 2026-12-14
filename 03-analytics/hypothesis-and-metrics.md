@@ -35,16 +35,7 @@
   - **Wanderers gain the most from Spotlight** (−22 pts churn vs −14 for Casual Browsers), and they're the largest group (41%).
   - **I'm retargeting the persona to Wanderers.** I keep the moment of misery and drop "loyal, long-tenured" as the defining trait.
 
-  
-- **Tool adoption: does low adoption confirm your persona is burdened by tools they do not use?:**
 
-  
-- **Workflow data: does it match the manual process you documented in Module 2?:**
-
-  
-- **CSAT heatmap: which cell maps most directly to your persona's friction?:**
-
-  
 
 ## Step 3 · Craft your hypothesis
 - **Qualitative evidence (from M2) , quote the specific friction / moment of misery for your persona:**
