@@ -16,6 +16,12 @@
 
 ## Read your data snapshots
 - **Funnel data: does it confirm your Module 2 friction point?:** _(not filled in)_
+  - **Confirms the pain.** "Content searched then played" fell from 41% to 34%: one more search in fourteen now ends without a play. That is the scroll-and-give-up moment, measured.
+  - The funnel's heaviest loss is late: only 38% of plays reach 30+ minutes (11% of 29%), so 62% of plays end early. Average session length is down from 31 to 24 minutes. Top-of-funnel steps lose 29–40% each.
+  - **Diverges in two places.** The 20-minute scroll in UXR-01 doesn't show up as long sessions; the average session is now shorter, not longer. And the funnel can't see the DVD; it only shows the viewer leaving.
+  - The DAU drop (−400,000, −21%) is bigger than anything twelve interviews could size.
+
+  
 - **Retention patterns: do they match the workaround your persona used?:** _(not filled in)_
 - **LTV gap and content mix: do they confirm the moment of misery your persona described?:** _(not filled in)_
 - **Tool adoption: does low adoption confirm your persona is burdened by tools they do not use?:** _(not filled in)_
