@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StreamLine Spotlight: Curated Rail prototype</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#e8e6ef;color:#17151d;min-height:100vh}
+#app{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:flex-start;padding:24px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+/* phone */
+.phone{width:390px;height:800px;background:#0f0e14;color:#f3f1f8;border-radius:38px;border:10px solid #1e1c25;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(20,10,40,.25);position:relative}
+.screen{flex:1;overflow-y:auto;overflow-x:hidden}
+.screen::-webkit-scrollbar{display:none}
+.appbar{display:flex;justify-content:space-between;align-items:center;padding:18px 18px 10px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.3px}
+.logo b{color:#ff5a6e}
+.search{width:22px;height:22px;position:relative}
+.search:before{content:"";position:absolute;left:1px;top:1px;width:13px;height:13px;border:2.5px solid #f3f1f8;border-radius:50%}
+.search:after{content:"";position:absolute;left:15px;top:14px;width:7px;height:2.5px;background:#f3f1f8;transform:rotate(45deg);transform-origin:left center}
+.protobar{margin:0 14px 12px;padding:8px;border:1px dashed #5d5870;border-radius:10px;font-size:11px;color:#bdb7cc}
+.protobar .lbl{display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.6px;font-size:10px}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{padding:5px 8px;border-radius:7px;background:#221f2b;font-size:11px;color:#d9d4e6}
+.seg button.on{background:#ff5a6e;color:#fff;font-weight:600}
+.protobar .status{margin-top:6px;color:#9e98b0}
+.row{margin:6px 0 18px}
+.rowhead{padding:0 18px 8px}
+.rowhead h2{font-size:17px;font-weight:700}
+.rowhead p{font-size:12px;color:#a9a3ba;margin-top:2px}
+.badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;background:#ffd166;color:#2a2100;padding:2px 6px;border-radius:5px;margin-bottom:5px}
+.scroller{display:flex;gap:12px;overflow-x:auto;padding:0 18px 4px;scroll-snap-type:x mandatory}
+.scroller::-webkit-scrollbar{display:none}
+.card{flex:0 0 150px;text-align:left;scroll-snap-align:start}
+.card .poster{width:150px;height:210px}
+.card h3{font-size:13px;margin:7px 0 4px;line-height:1.25}
+.why{font-size:12px;line-height:1.35;color:#e9e4f5;background:#1d1a26;border-left:3px solid #ffd166;padding:6px 7px;border-radius:0 6px 6px 0}
+.why small{display:block;font-size:9px;letter-spacing:.6px;text-transform:uppercase;color:#ffd166;margin-bottom:2px;font-weight:700}
+.mini{flex:0 0 110px;text-align:left}
+.mini .poster{width:110px;height:155px}
+.mini h3{font-size:12px;margin-top:6px;font-weight:500;color:#d6d1e2}
+.wall .mini{flex-basis:120px}.wall .mini .poster{width:120px;height:170px}
+.poster{position:relative;border-radius:10px;overflow:hidden;display:flex;align-items:flex-end;padding:10px}
+.poster .orb{position:absolute;width:56%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.22);box-shadow:0 0 0 10px rgba(255,255,255,.06)}
+.poster .hill{position:absolute;left:-20%;right:-20%;bottom:-30%;height:55%;border-radius:50%;background:rgba(0,0,0,.28)}
+.poster .ptitle{position:relative;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:15px;line-height:1.1;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.footnote{font-size:10px;color:#7d778f;padding:6px 18px 22px;line-height:1.4}
+/* title page */
+.hero{position:relative}
+.hero .poster{width:100%;height:330px;border-radius:0;padding:20px}
+.hero .poster .ptitle{font-size:30px}
+.backbtn{position:absolute;top:14px;left:14px;z-index:2;background:rgba(0,0,0,.55);color:#fff;border-radius:20px;padding:7px 13px;font-size:13px;font-weight:600}
+.tp{padding:16px 18px}
+.tp h1{font-size:24px;line-height:1.15}
+.meta{font-size:13px;color:#a9a3ba;margin:6px 0 14px}
+.meta span{border:1px solid #4a4558;border-radius:4px;padding:0 4px;margin-left:4px;font-size:11px}
+.whybig{background:#1d1a26;border-left:4px solid #ffd166;border-radius:0 10px 10px 0;padding:12px 14px;margin-bottom:16px}
+.whybig small{display:block;font-size:11px;letter-spacing:.7px;text-transform:uppercase;color:#ffd166;font-weight:700;margin-bottom:4px}
+.whybig p{font-size:15px;line-height:1.4}
+.whybig em{display:block;font-size:11px;color:#8f89a2;margin-top:6px;font-style:normal}
+.playbtn{display:block;width:100%;background:#ff5a6e;color:#fff;font-weight:700;font-size:16px;padding:14px;border-radius:12px;margin-bottom:18px}
+.playbtn:before{content:"";display:inline-block;border-left:12px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-right:9px;vertical-align:-1px}
+.tp h4{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:#a9a3ba;margin:14px 0 6px}
+.tp p.syn{font-size:14px;line-height:1.5;color:#dcd7e8}
+/* player */
+.player{background:#000;height:100%;display:flex;flex-direction:column}
+.stage{position:relative;height:300px}
+.stage .poster{width:100%;height:100%;border-radius:0;opacity:.55;padding:20px}
+.stage .poster .ptitle{font-size:26px}
+.stage .big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid #fff}
+.big.paused:after{content:"";position:absolute;left:26px;top:20px;border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent}
+.big.playing:before,.big.playing:after{content:"";position:absolute;top:21px;width:8px;height:26px;background:#fff}
+.big.playing:before{left:22px}.big.playing:after{left:36px}
+.pinfo{padding:14px 18px}
+.pinfo h2{font-size:18px}
+.pinfo .state{font-size:12px;color:#8f89a2;margin-top:3px}
+.bar{height:5px;background:#2d2a36;border-radius:3px;margin:14px 0 6px;overflow:hidden}
+.bar div{height:100%;background:#ff5a6e}
+.times{display:flex;justify-content:space-between;font-size:11px;color:#8f89a2}
+.pclose{margin-top:16px;font-size:13px;color:#d6d1e2;border:1px solid #3a3646;border-radius:9px;padding:8px 12px}
+.debug{margin:auto 12px 14px;background:#0d2a1c;border:1px solid #1f6b45;color:#a6f0c6;font-family:Consolas,"Courier New",monospace;font-size:11px;line-height:1.5;border-radius:8px;padding:9px 10px}
+.debug b{color:#fff}
+/* side panel */
+.panel{width:430px;max-width:100%;background:#fff;border-radius:16px;padding:18px;box-shadow:0 10px 30px rgba(20,10,40,.08);font-size:13px}
+.panel h2{font-size:15px;margin-bottom:2px}
+.panel .sub{color:#6d6880;font-size:12px;margin-bottom:12px}
+.panel h3{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:#6d6880;margin:14px 0 6px}
+.pills{display:flex;gap:5px;flex-wrap:wrap}
+.pills button{padding:5px 10px;border-radius:7px;background:#efedf5;font-size:12px}
+.pills button.on{background:#17151d;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{text-align:left;padding:4px 5px;border-bottom:1px solid #eeecf3;vertical-align:top}
+th{color:#6d6880;font-weight:600}
+.ok{color:#11804a;font-weight:600}.no{color:#b42335}
+.log{max-height:260px;overflow-y:auto;font-family:Consolas,"Courier New",monospace;font-size:11px;background:#f7f6fa;border-radius:8px;padding:8px}
+.log div{padding:3px 0;border-bottom:1px solid #eae8f0}
+.log b{color:#5b2bd1}
+.kv{display:flex;justify-content:space-between;padding:3px 0}
+.clear{font-size:11px;color:#5b2bd1;float:right}
+@media (max-width:480px){#app{padding:0;gap:0}.phone{width:100%;height:100vh;border-radius:0;border:0}.panel{border-radius:0}}
+</style>
+</head>
+<body>
+<div id="app"><div id="phone" class="phone"></div><div id="panel" class="panel"></div></div>
+<script>
+/* ======================================================================
+   SAMPLE DATA: every title, synopsis, cast name and reason is FICTIONAL.
+   ====================================================================== */
+const CHAR_LIMIT = 90;      // placeholder: the real limit is an open item (PRD "limit TBD")
+const MIN_RAIL_SIZE = 3;    // placeholder: minimum viable rail size is an open item
+const REGIONS = ['GR', 'DE', 'FR', 'PT'];
+
+// Catalogue: the only source of title metadata (existing title-page data)
+const CATALOGUE = {
+  t101:{title:'The Last Bakery on Rua Alta',year:2024,genre:'Drama',runtime:102,rating:'12',colors:['#d97b4a','#5a2a3c'],synopsis:'An ageing baker refuses to sell her shop to a developer, and her grandson is sent to change her mind.',cast:'Inês Varela, Tomás Reis'},
+  t102:{title:'Night Train to Ljubljana',year:2023,genre:'Thriller',runtime:91,rating:'16',colors:['#2b3f73','#0d1020'],synopsis:'A translator overhears one sentence too many on an overnight train across the Alps.',cast:'Mara Kovač, Lukas Brandt'},
+  t103:{title:'Small Hours',year:2022,genre:'Comedy',runtime:98,rating:'12',colors:['#6a5acd','#1f1a3a'],synopsis:'Two night-shift workers in a hospital basement start a very small, very serious rivalry.',cast:'Claire Dumas, Felix Moreau'},
+  t104:{title:'Paper Lanterns',year:2021,genre:'Drama',runtime:110,rating:'12',colors:['#c9a227','#4a3408'],synopsis:'A family reunites for one last festival in their village.',cast:'Elena Petrou, Nikos Andreou'},
+  t105:{title:"The Cartographer's Daughter",year:2023,genre:'Adventure',runtime:134,rating:'12',colors:['#3a7d6b','#10241f'],synopsis:'A young woman follows her late father’s unfinished maps across three continents.',cast:'Sofia Lind, Omar Haddad'},
+  t106:{title:'Wrong Turn at Salzburg',year:2024,genre:'Comedy',runtime:107,rating:'12',colors:['#e0566b','#3b1630'],synopsis:'Three school friends drive to a wedding with one paper map and no sense of direction.',cast:'Jonas Weber, Anna Gruber, Leo Fischer'},
+  t107:{title:'Salt and Silence',year:2023,genre:'Mystery',runtime:115,rating:'16',colors:['#1f8a9e','#06222b'],synopsis:'When a fisherman vanishes off a small Greek island, his daughter questions everyone who stayed silent.',cast:'Daphne Karra, Yannis Melas'},
+  t108:{title:'Olive Season',year:2022,genre:'Romance',runtime:96,rating:'7',colors:['#7a9a3a','#25300f'],synopsis:'A burnt-out architect spends one harvest on her aunt’s olive farm.',cast:'Katerina Vlachou, Marco Bellini'},
+  t201:{title:'Velocity Max 3',year:2024,genre:'Action',runtime:128,rating:'16',colors:['#ff7b00','#3a0a00'],synopsis:'The crew is back for one last impossible race.',cast:'Rex Hale, Dana Cruz'},
+  t202:{title:'Galaxy Siege',year:2024,genre:'Sci-fi',runtime:141,rating:'12',colors:['#4b2bd1','#0a0624'],synopsis:'Earth’s last fleet holds the line at the edge of the solar system.',cast:'Ava North, Kenji Sato'},
+  t203:{title:'The Heist Club',year:2023,genre:'Crime',runtime:117,rating:'16',colors:['#2f2f2f','#8a6d1f'],synopsis:'Five retirees plan the robbery of the century.',cast:'Hugo Marsh, Rita Vale'},
+  t204:{title:'Monster Beach',year:2024,genre:'Horror',runtime:94,rating:'18',colors:['#127a5a','#021a12'],synopsis:'Something is waiting under the sand.',cast:'Zoe Park, Ian Cole'},
+  t205:{title:'Crown of Ash',year:2023,genre:'Fantasy',runtime:152,rating:'12',colors:['#8a1c1c','#1e0505'],synopsis:'An exiled queen returns to reclaim her burning kingdom.',cast:'Lena Frost, Darius Kade'},
+  t206:{title:'Deadline City',year:2024,genre:'Thriller',runtime:109,rating:'16',colors:['#5c6b7a','#11161c'],synopsis:'A journalist has 24 hours to publish or disappear.',cast:'Sam Reyes, Nora Blake'},
+  t301:{title:'Harbour Lights',year:2022,genre:'Drama',runtime:104,rating:'12',colors:['#c26a2e','#1c1a3a'],synopsis:'A lighthouse keeper’s last winter on the coast.',cast:'Pieter Smit, Hanne Vos'},
+  t302:{title:'Blue Hour Kitchen',year:2023,genre:'Comedy',runtime:99,rating:'7',colors:['#2e6fc2','#0d1a33'],synopsis:'A chaotic family restaurant fights for its first good review.',cast:'Giulia Rossi, Paolo Neri'},
+  t303:{title:'Fjord',year:2024,genre:'Drama',runtime:112,rating:'12',colors:['#5a8fa8','#0f2027'],synopsis:'Two estranged brothers sail their father’s boat home.',cast:'Erik Dahl, Magnus Berg'},
+  t304:{title:'Second Act',year:2023,genre:'Comedy',runtime:101,rating:'12',colors:['#b0478f','#2a0f22'],synopsis:'A retired actress auditions for a school play.',cast:'Marta Sanz, Diego Gil'},
+  t305:{title:'Midnight Ferry',year:2024,genre:'Thriller',runtime:97,rating:'16',colors:['#34495e','#000000'],synopsis:'One crossing, eleven passengers, one missing suitcase.',cast:'Theo Laurent, Iris Kane'}
+};
+
+// Local copy of the Spotlight config file: {titleId, reason, regions}. Order = rail order.
+// Some entries are deliberately invalid to exercise the filtering rules.
+const SPOTLIGHT_CONFIG = [
+  {titleId:'t101', reason:'A tiny Lisbon bakery, one stubborn grandmother and the warmest ending of the year.', regions:['GR','DE','FR','PT']},
+  {titleId:'t102', reason:'Ninety minutes, one train, no wasted scenes. Ideal when you only have tonight.', regions:['GR','DE','FR','PT']},
+  {titleId:'t103', reason:'Two night-shift strangers, one broken vending machine, a lot of quiet laughs.', regions:['DE','FR']},
+  {titleId:'t104', reason:'', regions:['GR','DE','FR','PT']},
+  {titleId:'', reason:'Should never appear: this entry has no title ID.', regions:['GR','DE','FR','PT']},
+  {titleId:'t105', reason:'An epic, sprawling, beautifully shot adventure across three continents that rewards patience with one of the most moving final acts of the year.', regions:['GR','DE','FR','PT']},
+  {titleId:'t106', reason:'Three old friends, one bad map and the funniest road trip since school.', regions:['GR','DE','FR']},
+  {titleId:'t107', reason:'A Greek island mystery where the sea itself keeps the best secret.', regions:['GR']},
+  {titleId:'t108', reason:'Slow, sunny and kind: the film to put on when today was too much.', regions:['GR']}
+];
+
+// Existing homepage rows (unchanged by this feature)
+const TRENDING = ['t201','t202','t203','t204','t205','t206'];
+const EXISTING_ROWS = [
+  {name:'Continue Watching', ids:['t301','t302']},
+  {name:'New This Week', ids:['t303','t304','t305']}
+];
+
+/* ======================================================================
+   STATE: one object, changed only through setState (stand-in for useState)
+   ====================================================================== */
+let state = {
+  segment:'wanderer',          // wanderer | holdout | power | unknown (prototype switch)
+  region:'GR',
+  configMode:'as_written',     // as_written | empty | broken
+  screen:'home',               // home | title | player
+  titleId:null, source:null, position:null,
+  playing:false, progress:0,
+  homeOpenedAt:Date.now(), taps:0, lastPlay:null,
+  events:[]
+};
+function setState(update){
+  const patch = typeof update === 'function' ? update(state) : update;
+  state = Object.assign({}, state, patch);
+  render();
+}
+
+/* ---------- pure logic ---------- */
+function segInfo(seg){
+  if (seg === 'wanderer') return {segment:'wanderer', holdout:false};
+  if (seg === 'holdout')  return {segment:'wanderer', holdout:true};
+  if (seg === 'power')    return {segment:'power_user', holdout:false};
+  return {segment:'unknown', holdout:false};   // missing/unknown flag = non-Wanderer
+}
+function getConfig(mode){
+  if (mode === 'empty') return [];
+  if (mode === 'broken') return null;           // simulates an unreadable config file
+  return SPOTLIGHT_CONFIG;
+}
+// FR3, FR4, FR5, FR6: filter the config before the rail is drawn. Nothing is generated or shortened.
+function buildRail(config, region){
+  const titles = [], report = [];
+  if (!Array.isArray(config)) { report.push({i:'-', id:'-', ok:false, why:'Config missing or unreadable'}); return {titles, report}; }
+  if (config.length === 0) report.push({i:'-', id:'-', ok:false, why:'Config is empty'});
+  config.forEach((e, i) => {
+    const isObj = e && typeof e === 'object';
+    const id = isObj && typeof e.titleId === 'string' ? e.titleId.trim() : '';
+    const reason = isObj && typeof e.reason === 'string' ? e.reason : '';
+    let why = null;
+    if (!isObj) why = 'Entry is not a valid object';
+    else if (!id) why = 'Missing title ID: skipped';
+    else if (!reason.trim()) why = 'Missing reason: skipped, nothing generated';
+    else if (reason.length > CHAR_LIMIT) why = 'Reason ' + reason.length + ' chars > limit ' + CHAR_LIMIT + ': skipped, not shortened';
+    else if (!CATALOGUE[id]) why = 'Title ID not in catalogue: skipped';
+    else if (!Array.isArray(e.regions) || e.regions.indexOf(region) < 0) why = 'Not playable in ' + region + ': left out';
+    if (why) report.push({i:i + 1, id:id || '(none)', ok:false, why});
+    else { titles.push({titleId:id, reason}); report.push({i:i + 1, id, ok:true, why:'Shown at position ' + titles.length}); }
+  });
+  return {titles, report};
+}
+function homeModel(s){
+  const seg = segInfo(s.segment);
+  const targeted = seg.segment === 'wanderer' && !seg.holdout;    // FR1
+  const rail = buildRail(getConfig(s.configMode), s.region);
+  let fallback = null;
+  if (seg.segment === 'power_user') fallback = 'Power User: homepage unchanged';
+  else if (seg.segment === 'unknown') fallback = 'Segment flag missing: treated as non-Wanderer';
+  else if (seg.holdout) fallback = 'Wanderer in holdout: current homepage';
+  else if (rail.titles.length === 0) fallback = 'No valid titles: fallback to current homepage';
+  else if (rail.titles.length < MIN_RAIL_SIZE) fallback = 'Thin rail (' + rail.titles.length + ' < ' + MIN_RAIL_SIZE + '): fallback to current homepage';
+  return {seg, targeted, rail, showRail: targeted && !fallback, fallback};
+}
+function addEvent(events, name, props){
+  return [Object.assign({name, time:new Date().toLocaleTimeString()}, props)].concat(events);
+}
+function ctx(s){ const g = segInfo(s.segment); return {segment:g.segment, holdout:g.holdout, region:s.region}; }
+
+/* ---------- actions ---------- */
+function enterHome(patch, isNewSession){
+  setState(s => {
+    const n = Object.assign({}, s, patch, {screen:'home', titleId:null, source:null, position:null, playing:false, progress:0, homeOpenedAt:Date.now(), taps:0});
+    const m = homeModel(n), c = ctx(n);
+    let ev = n.events;
+    if (isNewSession) ev = addEvent(ev, 'session_start', c);   // FR8: Power User sessions tracked from day one
+    if (m.showRail) ev = addEvent(ev, 'rail_impression', Object.assign({}, c, {title_ids:m.rail.titles.map(t => t.titleId).join(',')}));
+    else if (c.segment === 'wanderer') ev = addEvent(ev, 'home_impression', Object.assign({}, c, {rail:'none', note:m.fallback}));
+    n.events = ev;
+    return n;
+  });
+}
+function tapCard(id, source, pos){
+  setState(s => ({screen:'title', titleId:id, source, position:pos, taps:1,
+    events:addEvent(s.events, 'card_tap', Object.assign({}, ctx(s), {title_id:id, source, position:pos}))}));
+}
+function play(){
+  setState(s => {
+    const secs = ((Date.now() - s.homeOpenedAt) / 1000).toFixed(1);
+    const p = Object.assign({}, ctx(s), {title_id:s.titleId, source:s.source, time_to_play_s:secs, taps_from_home:2});
+    return {screen:'player', playing:true, progress:0, taps:2, lastPlay:p, events:addEvent(s.events, 'play_start', p)};
+  });
+}
+
+/* ---------- view helpers ---------- */
+function esc(t){ return String(t).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+function hash(s){ let h = 7; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 9973; return h; }
+function poster(id){
+  const c = CATALOGUE[id], h = hash(id);
+  return '<div class="poster" style="background:linear-gradient(' + (140 + h % 80) + 'deg,' + c.colors[0] + ',' + c.colors[1] + ')">' +
+    '<span class="orb" style="left:' + (8 + h % 45) + '%;top:' + (6 + (h >> 2) % 30) + '%"></span><span class="hill"></span>' +
+    '<span class="ptitle">' + esc(c.title) + '</span></div>';
+}
+function fmt(min){ const m = Math.floor(min), s = Math.floor((min - m) * 60); return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0') + ':' + String(s).padStart(2, '0'); }
+const FOOT = '<div class="footnote">Prototype. All film titles, synopses, cast names and curator reasons are fictional sample data.</div>';
+
+/* ---------- screens ---------- */
+function homeView(s){
+  const m = homeModel(s);
+  const segs = [['wanderer','Wanderer'],['holdout','Wanderer-holdout'],['power','Power User'],['unknown','Flag missing']];
+  let h = '<div class="screen"><div class="appbar"><div class="logo">Stream<b>Line</b></div><div class="search" aria-label="Search"></div></div>';
+  h += '<div class="protobar"><span class="lbl">Prototype only: segment switch (stands in for targeting)</span><div class="seg">' +
+    segs.map(x => '<button data-action="seg" data-v="' + x[0] + '" class="' + (s.segment === x[0] ? 'on' : '') + '">' + x[1] + '</button>').join('') +
+    '</div><div class="status">' + (m.showRail ? 'Spotlight rail shown: ' + m.rail.titles.length + ' titles, region ' + s.region : 'No rail. ' + esc(m.fallback)) + '</div></div>';
+  if (m.showRail) {
+    h += '<section class="row"><div class="rowhead"><span class="badge">Spotlight</span><h2>Hand-picked for tonight</h2><p>Chosen by our curators, not by Trending</p></div><div class="scroller">' +
+      m.rail.titles.map((t, i) => '<button class="card" data-action="tap" data-id="' + t.titleId + '" data-src="Spotlight" data-pos="' + (i + 1) + '">' + poster(t.titleId) +
+        '<h3>' + esc(CATALOGUE[t.titleId].title) + '</h3><div class="why"><small>Why you’ll love this</small>' + esc(t.reason) + '</div></button>').join('') +
+      '</div></section>';
+  } else {
+    h += '<section class="row wall"><div class="rowhead"><h2>Trending Now</h2></div><div class="scroller">' +
+      TRENDING.map((id, i) => '<button class="mini" data-action="tap" data-id="' + id + '" data-src="Trending" data-pos="' + (i + 1) + '">' + poster(id) + '<h3>' + esc(CATALOGUE[id].title) + '</h3></button>').join('') +
+      '</div></section>';
+  }
+  EXISTING_ROWS.forEach(r => {
+    h += '<section class="row"><div class="rowhead"><h2>' + esc(r.name) + '</h2></div><div class="scroller">' +
+      r.ids.map((id, i) => '<button class="mini" data-action="tap" data-id="' + id + '" data-src="' + esc(r.name) + '" data-pos="' + (i + 1) + '">' + poster(id) + '<h3>' + esc(CATALOGUE[id].title) + '</h3></button>').join('') +
+      '</div></section>';
+  });
+  return h + FOOT + '</div>';
+}
+function titleView(s){
+  const c = CATALOGUE[s.titleId];
+  let reason = null;
+  if (s.source === 'Spotlight') { const e = homeModel(s).rail.titles.find(t => t.titleId === s.titleId); reason = e ? e.reason : null; }
+  let h = '<div class="screen"><div class="hero"><button class="backbtn" data-action="home">‹ Back</button>' + poster(s.titleId) + '</div><div class="tp">';
+  h += '<h1>' + esc(c.title) + '</h1><div class="meta">' + c.year + ' · ' + esc(c.genre) + ' · ' + Math.floor(c.runtime / 60) + 'h ' + (c.runtime % 60) + 'm<span>' + esc(c.rating) + '</span></div>';
+  if (reason) h += '<div class="whybig"><small>Why You’ll Love This</small><p>' + esc(reason) + '</p><em>Hand-picked by a StreamLine curator</em></div>';
+  h += '<button class="playbtn" data-action="play">Play</button>';
+  h += '<h4>Synopsis</h4><p class="syn">' + esc(c.synopsis) + '</p><h4>Cast</h4><p class="syn">' + esc(c.cast) + '</p></div>' + FOOT + '</div>';
+  return h;
+}
+function playerView(s){
+  const c = CATALOGUE[s.titleId], p = s.lastPlay || {};
+  const watched = c.runtime * s.progress / 100;
+  return '<div class="screen"><div class="player"><div class="stage">' + poster(s.titleId) +
+    '<button class="big ' + (s.playing ? 'playing' : 'paused') + '" data-action="toggle" aria-label="' + (s.playing ? 'Pause' : 'Play') + '"></button></div>' +
+    '<div class="pinfo"><h2>' + esc(c.title) + '</h2><div class="state">' + (s.progress >= 100 ? 'Finished' : s.playing ? 'Playing (simulated, no real video)' : 'Paused') + '</div>' +
+    '<div class="bar"><div style="width:' + s.progress + '%"></div></div><div class="times"><span>' + fmt(watched) + '</span><span>' + fmt(c.runtime) + '</span></div>' +
+    '<button class="pclose" data-action="home">✕ Close player, back to home</button></div>' +
+    '<div class="debug"><b>DEBUG · play_start logged</b><br>segment=' + p.segment + ' · holdout=' + p.holdout + '<br>title_id=' + p.title_id + ' · source=' + esc(p.source) +
+    '<br>region=' + p.region + ' · taps_from_home=' + p.taps_from_home + ' · time_to_play=' + p.time_to_play_s + 's</div></div></div>';
+}
+function panelView(s){
+  const m = homeModel(s);
+  const sessions = s.events.filter(e => e.name === 'session_start');
+  const pu = sessions.filter(e => e.segment === 'power_user').length;
+  let h = '<h2>Prototype controls</h2><div class="sub">Not part of the product. Stand-ins for region, config and analytics.</div>';
+  h += '<h3>User region</h3><div class="pills">' + REGIONS.map(r => '<button data-action="region" data-v="' + r + '" class="' + (s.region === r ? 'on' : '') + '">' + r + '</button>').join('') + '</div>';
+  h += '<h3>Config file scenario</h3><div class="pills">' +
+    [['as_written','As written'],['empty','Empty config'],['broken','Broken config']].map(x => '<button data-action="config" data-v="' + x[0] + '" class="' + (s.configMode === x[0] ? 'on' : '') + '">' + x[1] + '</button>').join('') + '</div>';
+  h += '<h3>Placeholders (open items)</h3><div class="kv"><span>Reason character limit</span><b>' + CHAR_LIMIT + '</b></div><div class="kv"><span>Minimum rail size before fallback</span><b>' + MIN_RAIL_SIZE + '</b></div>';
+  h += '<h3>Homepage decision</h3><div>' + (m.showRail ? '<span class="ok">Spotlight is row 1, Trending wall hidden</span>' : '<span class="no">No rail: ' + esc(m.fallback) + '</span>') + '</div>';
+  h += '<h3>Rail filter report (region ' + s.region + ')</h3><table><tr><th>#</th><th>Title ID</th><th>Result</th></tr>' +
+    m.rail.report.map(r => '<tr><td>' + r.i + '</td><td>' + esc(r.id) + '</td><td class="' + (r.ok ? 'ok' : 'no') + '">' + esc(r.why) + '</td></tr>').join('') + '</table>';
+  h += '<h3>Guardrail</h3><div class="kv"><span>Power User sessions this run</span><b>' + pu + '</b></div><div class="kv"><span>All sessions this run</span><b>' + sessions.length + '</b></div>';
+  h += '<h3>Event log <button class="clear" data-action="clear">Clear</button></h3><div class="log">' +
+    (s.events.length ? s.events.map(e => '<div><b>' + e.name + '</b> ' + e.time + '<br>' +
+      esc(Object.keys(e).filter(k => k !== 'name' && k !== 'time').map(k => k + '=' + e[k]).join(' · ')) + '</div>').join('') : 'No events yet.') + '</div>';
+  h += '<p class="sub" style="margin-top:12px">All film titles, synopses, cast names and curator reasons are fictional sample data.</p>';
+  return h;
+}
+
+/* ---------- render (only touches the DOM when output changes) ---------- */
+const cache = {};
+function paint(id, html){ if (cache[id] !== html) { cache[id] = html; document.getElementById(id).innerHTML = html; } }
+function render(){
+  const s = state;
+  paint('phone', s.screen === 'title' ? titleView(s) : s.screen === 'player' ? playerView(s) : homeView(s));
+  paint('panel', panelView(s));
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-action]'); if (!el) return;
+  const a = el.dataset.action, v = el.dataset.v;
+  if (a === 'seg') enterHome({segment:v}, true);
+  else if (a === 'region') enterHome({region:v}, false);
+  else if (a === 'config') enterHome({configMode:v}, false);
+  else if (a === 'tap') tapCard(el.dataset.id, el.dataset.src, Number(el.dataset.pos));
+  else if (a === 'home') enterHome({}, false);
+  else if (a === 'play') play();
+  else if (a === 'toggle') setState(s => ({playing: s.progress >= 100 ? true : !s.playing, progress: s.progress >= 100 ? 0 : s.progress}));
+  else if (a === 'clear') setState({events:[]});
+});
+setInterval(() => {
+  if (state.screen === 'player' && state.playing) {
+    if (state.progress >= 100) setState({playing:false});
+    else setState(s => ({progress: Math.min(100, s.progress + 0.5)}));
+  }
+}, 300);
+
+enterHome({}, true);
+</script>
+</body>
+</html>
