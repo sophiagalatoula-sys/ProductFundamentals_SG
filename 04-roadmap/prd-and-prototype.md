@@ -20,6 +20,7 @@
   - **Moved out of Must by the rule** ("if removing it still lets a Wanderer pick a film and press play, it's not a Must"): fallback to the current homepage, hiding already-watched titles, a refresh schedule, runtime and genre on the card. All are Should. The holdout and tracking became a launch gate.
 
 
+
 ## Generate your Simplified PRD
 - **One thing my PRD makes explicit that a vague brief would have missed:** **What happens when there is nothing safe to show.** A brief would say "show curated picks with a reason". The PRD states:
   - A card with no reason, or a reason over the limit, is hidden. Nothing is generated, completed or shortened to fill the gap.
@@ -30,10 +31,11 @@
   Each of these protects either the one promise the card makes (a real reason from a person) or the guardrail.
 
 
+
 ## Prompt-to-prototype sprint
 - **Where did the prototype reveal a gap in my PRD logic? (what I had to update):**
-  1. **Two missing numbers decide who sees the feature.** The PRD leaves the reason character limit and the minimum rail size open, so the builder had to pick placeholders (90 characters, 3 titles). With those, Portugal fell below the minimum and every Wanderer there got the old Trending homepage. Germany and France got 4 titles, Greece 5. These values aren't details: they decide which markets get Spotlight at all. They need a curator capacity estimate before launch. **Update:** rail size and character limit move from "open item" to a pre-build decision.
-  2. **The holdout has nothing to compare against.** The leading metric is rail card → play, but holdout users have no rail, so the PRD gives them no comparable event. To make the comparison work, the builder invented a `home_impression` event for the holdout. **Update:** the PRD must define the holdout's comparison event (homepage impression → first play) so the two groups can be compared like for like.
+  1. **Two missing numbers decide who sees the feature.** The PRD leaves the reason character limit and the minimum rail size open, so the builder had to pick placeholders (90 characters, 3 titles). With those, Portugal fell below the minimum and every Wanderer there got the old Trending homepage. Germany and France got 4 titles, Greece 5. These values aren't details: they decide which markets get Spotlight at all. They need a curator capacity estimate before launch. **Updated in [prd.md](prd.md) v1.1:** rail size and character limit moved from "open item" to a new "Pre-build decisions" section, and a per-market coverage check was added.
+  2. **The holdout has nothing to compare against.** The leading metric is rail card → play, but holdout users have no rail, so the PRD gives them no comparable event. To make the comparison work, the builder invented a `home_impression` event for the holdout. **Updated in [prd.md](prd.md) v1.1:** both groups now log `home_impression`, and they are compared on homepage impression → play start in the same session (Success Metrics, US3 AC4, FR8, Smart Behaviors, Evals).
 - **My prototype, as a link or a screenshot (publish or share from your tool; in Lovable that is Share → Share Preview, in Bolt Publish → Web. No share URL? Screenshot the working flow):** https://sophiagalatoula-sys.github.io/ProductFundamentals_SG/04-roadmap/prototype.html · screenshot above (prototype.png).
   - Built by pasting the builder hook and the PRD into a fresh AI coding chat. It's one self-contained HTML file with no external libraries or APIs. Film titles and reasons are fictional sample data.
   - Tested flow:
@@ -44,5 +46,6 @@
     - The rail is hidden for the holdout, for Power Users and when the segment flag is missing.
     - An unplayable title, a missing reason, a missing ID and an over-limit reason are each skipped, never filled in.
     - An empty or broken config falls back to the Trending homepage.
+
 
 
