@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StreamLine Spotlight · Product Roadmap</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --panel: #171a23;
+    --card: #1e2230;
+    --card-hover: #252a3b;
+    --text: #e8eaf0;
+    --muted: #9aa1b5;
+    --border: #2c3245;
+    --accent: #ff5a5f;
+    --qw: #2ecc71;
+    --mp: #4c8dff;
+    --fi: #f5b942;
+    --ts: #ff5c5c;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 32px 24px 64px;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+    gap: 16px; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .logo {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), #ff9a5a);
+    display: grid; place-items: center; font-weight: 800; font-size: 20px; color: #fff;
+  }
+  h1 { font-size: 26px; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); font-size: 14px; }
+  .team {
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .chip {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 999px;
+    padding: 6px 12px; font-size: 13px; color: var(--muted);
+  }
+  .chip strong { color: var(--text); }
+
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+    margin-bottom: 24px;
+  }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filter-btn {
+    background: var(--panel); color: var(--text); border: 1px solid var(--border);
+    border-radius: 999px; padding: 7px 14px; font-size: 13px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px; transition: all .15s ease;
+  }
+  .filter-btn:hover { border-color: var(--muted); }
+  .filter-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .search {
+    background: var(--panel); border: 1px solid var(--border); color: var(--text);
+    border-radius: 8px; padding: 8px 12px; font-size: 14px; min-width: 220px;
+  }
+  .search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .toggle { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; cursor: pointer; }
+
+  .lanes {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  }
+  @media (max-width: 960px) { .lanes { grid-template-columns: 1fr; } }
+
+  .lane {
+    background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px; display: flex; flex-direction: column; gap: 14px; min-height: 200px;
+  }
+  .lane-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .lane-title { font-size: 18px; font-weight: 800; letter-spacing: 0.04em; }
+  .lane.now .lane-title { color: var(--accent); }
+  .lane.next .lane-title { color: #ff9a5a; }
+  .lane.later .lane-title { color: var(--muted); }
+  .lane-meta { font-size: 12px; color: var(--muted); }
+  .lane-count {
+    font-size: 12px; background: var(--card); border: 1px solid var(--border);
+    border-radius: 999px; padding: 2px 9px; color: var(--muted);
+  }
+  .lane-bar { height: 3px; border-radius: 3px; }
+  .lane.now .lane-bar { background: var(--accent); }
+  .lane.next .lane-bar { background: #ff9a5a; }
+  .lane.later .lane-bar { background: var(--border); }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--border);
+    border-radius: 10px; padding: 14px 14px 12px; cursor: pointer;
+    transition: transform .12s ease, background .12s ease, box-shadow .12s ease;
+  }
+  .card:hover { background: var(--card-hover); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+  .card:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .card[data-q="qw"] { border-left-color: var(--qw); }
+  .card[data-q="mp"] { border-left-color: var(--mp); }
+  .card[data-q="fi"] { border-left-color: var(--fi); }
+  .card[data-q="ts"] { border-left-color: var(--ts); }
+  .card.hidden { display: none; }
+
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+  .card-id { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .05em; }
+  .card-name { font-size: 15px; font-weight: 700; line-height: 1.3; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+    border: 1px solid currentColor;
+  }
+  .badge.qw { color: var(--qw); background: rgba(46,204,113,.12); }
+  .badge.mp { color: var(--mp); background: rgba(76,141,255,.12); }
+  .badge.fi { color: var(--fi); background: rgba(245,185,66,.12); }
+  .badge.ts { color: var(--ts); background: rgba(255,92,92,.12); }
+
+  .rationale { font-size: 13.5px; color: #c9cede; }
+  .card:not(.open) .rationale {
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .scores { display: none; gap: 14px; margin-top: 10px; font-size: 12px; color: var(--muted); }
+  body.show-scores .scores { display: flex; }
+  .meter { display: flex; align-items: center; gap: 6px; }
+  .pips { display: flex; gap: 3px; }
+  .pip { width: 8px; height: 8px; border-radius: 2px; background: var(--border); }
+  .pip.on.v { background: var(--qw); }
+  .pip.on.e { background: var(--fi); }
+  .more { font-size: 11px; color: var(--muted); margin-top: 8px; }
+
+  .cut {
+    margin-top: 36px; background: var(--panel); border: 1px dashed #4a3036; border-radius: var(--radius);
+    padding: 20px;
+  }
+  .cut-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+  .cut-title { font-size: 18px; font-weight: 800; color: var(--ts); letter-spacing: .04em; }
+  .cut-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 960px) { .cut-grid { grid-template-columns: 1fr; } }
+  .cut .card { opacity: .85; }
+  .cut .card-name { text-decoration: line-through; text-decoration-color: rgba(255,92,92,.6); }
+
+  .legend {
+    margin-top: 28px; display: flex; flex-wrap: wrap; gap: 18px; font-size: 12.5px; color: var(--muted);
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  footer { margin-top: 18px; font-size: 12px; color: var(--muted); }
+
+  .empty { font-size: 13px; color: var(--muted); font-style: italic; display: none; }
+  .lane.is-empty .empty { display: block; }
+
+  @media print {
+    body { background: #fff; color: #111; padding: 0; }
+    .controls { display: none; }
+    .lane, .cut, .card { background: #fff; border-color: #ccc; }
+    .rationale { color: #333; }
+    .card:not(.open) .rationale { -webkit-line-clamp: unset; display: block; }
+  }
+</style>
+</head>
+<body class="show-scores">
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="logo">S</div>
+      <div>
+        <h1>StreamLine Spotlight · Roadmap</h1>
+        <div class="sub">Helping Wanderers pick something to watch, fast</div>
+      </div>
+    </div>
+    <div class="team">
+      <div class="chip"><strong>2</strong> Engineers</div>
+      <div class="chip"><strong>1</strong> Designer</div>
+      <div class="chip">Sprint: <strong>3 weeks</strong></div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="qw"><span class="dot" style="background:var(--qw)"></span>Quick Win</button>
+      <button class="filter-btn" data-filter="mp"><span class="dot" style="background:var(--mp)"></span>Major Project</button>
+      <button class="filter-btn" data-filter="fi"><span class="dot" style="background:var(--fi)"></span>Fill-In</button>
+      <button class="filter-btn" data-filter="ts"><span class="dot" style="background:var(--ts)"></span>Time Sinker</button>
+    </div>
+    <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
+      <label class="toggle"><input type="checkbox" id="scoreToggle" checked> Show Value / Effort</label>
+      <label class="toggle"><input type="checkbox" id="expandToggle"> Expand all</label>
+      <input class="search" id="search" type="search" placeholder="Search features..." aria-label="Search features">
+    </div>
+  </div>
+
+  <section class="lanes" id="lanes"></section>
+
+  <section class="cut" id="cutSection">
+    <div class="cut-head">
+      <div>
+        <div class="cut-title">CUT LIST</div>
+        <div class="lane-meta">Deliberately not building, and why</div>
+      </div>
+      <span class="lane-count" id="cutCount"></span>
+    </div>
+    <div class="cut-grid" id="cutGrid"></div>
+  </section>
+
+  <div class="legend">
+    <span><span class="dot" style="background:var(--qw)"></span>Quick Win: high value, low effort</span>
+    <span><span class="dot" style="background:var(--mp)"></span>Major Project: high value, high effort</span>
+    <span><span class="dot" style="background:var(--fi)"></span>Fill-In: low value, low effort</span>
+    <span><span class="dot" style="background:var(--ts)"></span>Time Sinker: low value, high effort</span>
+  </div>
+  <footer>Click any card to read the full rationale. Scores are on a 1–5 scale.</footer>
+</div>
+
+<script>
+  const QUAD = {
+    qw: "Quick Win",
+    mp: "Major Project",
+    fi: "Fill-In",
+    ts: "Time Sinker"
+  };
+
+  const LANES = [
+    { key: "now",   title: "NOW",   meta: "Current 3-week sprint" },
+    { key: "next",  title: "NEXT",  meta: "Following 1–2 sprints" },
+    { key: "later", title: "LATER", meta: "Backlog" }
+  ];
+
+  const FEATURES = [
+    { id: "A1", name: "Spotlight Curated Rail", lane: "now", q: "qw", v: 4, e: 2,
+      why: "Replaces the Trending wall Wanderers browse with a short, trusted set of hand-picked films; Spotlight-exposed Wanderers churn 22 pts less." },
+    { id: "A2", name: "“Why You'll Love This” reasons", lane: "now", q: "qw", v: 4, e: 2,
+      why: "One curator-written reason on each Spotlight card, always visible (no hover), at the exact moment a Wanderer can't commit." },
+
+    { id: "A6", name: "Spotlight Digest Email", lane: "next", q: "fi", v: 3, e: 2,
+      why: "A weekly email with 3 curator picks. A Fill-In on score, but placed in Next on evidence: a lapsed viewer watches both of a competitor's two emailed picks every week, and Month 0→1 is our biggest leak." },
+    { id: "A5", name: "Personalized Spotlight Queue", lane: "next", q: "mp", v: 4, e: 5,
+      why: "High value, but needs an ML pipeline and Wanderers give little taste data at 1.1 sessions a week (cold start)." },
+
+    { id: "A4", name: "Mood-Based Entry Point", lane: "cut", q: "ts", v: 3, e: 4,
+      why: "Adds another choice for people overwhelmed by choice, needs catalogue mood-tagging, and a login step could slow Power Users." },
+    { id: "A3", name: "Hidden Gem Badge", lane: "later", q: "fi", v: 2, e: 1,
+      why: "Labels a title without giving a reason to pick it." },
+    { id: "A9", name: "Advanced Filter Engine", lane: "later", q: "fi", v: 2, e: 2,
+      why: "Helps people who already know what they want, mostly Power Users." },
+
+    { id: "A7", name: "Curator Profiles", lane: "cut", q: "ts", v: 2, e: 4,
+      why: "Following a curator asks for commitment from once-a-week visitors; A1 already carries curators' taste." },
+    { id: "A8", name: "Watch Party", lane: "cut", q: "ts", v: 1, e: 5,
+      why: "A Sales request unrelated to a solo viewer who can't choose; months of sync and chat work." },
+    { id: "A10", name: "Offline Download", lane: "cut", q: "ts", v: 1, e: 5,
+      why: "A Sales request unrelated to the moment of misery; DRM and licensing cost." }
+  ];
+
+  function esc(s) {
+    return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function pips(n, cls) {
+    let out = '<span class="pips">';
+    for (let i = 1; i <= 5; i++) out += '<span class="pip ' + cls + (i <= n ? ' on' : '') + '"></span>';
+    return out + '</span>';
+  }
+
+  function cardHTML(f) {
+    return (
+      '<article class="card" tabindex="0" data-q="' + f.q + '" data-search="' +
+        esc((f.id + " " + f.name + " " + f.why + " " + QUAD[f.q]).toLowerCase()) + '" aria-expanded="false">' +
+        '<div class="card-top">' +
+          '<div><div class="card-id">' + f.id + '</div><div class="card-name">' + esc(f.name) + '</div></div>' +
+          '<span class="badge ' + f.q + '">' + QUAD[f.q] + '</span>' +
+        '</div>' +
+        '<p class="rationale">' + esc(f.why) + '</p>' +
+        '<div class="scores">' +
+          '<span class="meter">Value ' + pips(f.v, "v") + ' ' + f.v + '</span>' +
+          '<span class="meter">Effort ' + pips(f.e, "e") + ' ' + f.e + '</span>' +
+        '</div>' +
+        '<div class="more">Click to expand</div>' +
+      '</article>'
+    );
+  }
+
+  // Render lanes
+  const lanesEl = document.getElementById("lanes");
+  LANES.forEach(l => {
+    const items = FEATURES.filter(f => f.lane === l.key);
+    const lane = document.createElement("div");
+    lane.className = "lane " + l.key;
+    lane.innerHTML =
+      '<div class="lane-head"><div><div class="lane-title">' + l.title + '</div>' +
+      '<div class="lane-meta">' + l.meta + '</div></div>' +
+      '<span class="lane-count" data-total="' + items.length + '">' + items.length + '</span></div>' +
+      '<div class="lane-bar"></div>' +
+      items.map(cardHTML).join("") +
+      '<div class="empty">No matching features</div>';
+    lanesEl.appendChild(lane);
+  });
+
+  // Render cut list
+  const cutItems = FEATURES.filter(f => f.lane === "cut");
+  document.getElementById("cutGrid").innerHTML = cutItems.map(cardHTML).join("");
+  document.getElementById("cutCount").textContent = cutItems.length + " cut";
+
+  // Card expand
+  function setOpen(card, open) {
+    card.classList.toggle("open", open);
+    card.setAttribute("aria-expanded", open);
+    card.querySelector(".more").textContent = open ? "Click to collapse" : "Click to expand";
+  }
+  document.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("click", () => setOpen(card, !card.classList.contains("open")));
+    card.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); card.click(); }
+    });
+  });
+
+  // Filtering
+  let activeFilter = "all";
+  const searchEl = document.getElementById("search");
+
+  function applyFilters() {
+    const term = searchEl.value.trim().toLowerCase();
+    document.querySelectorAll(".card").forEach(card => {
+      const matchQ = activeFilter === "all" || card.dataset.q === activeFilter;
+      const matchS = !term || card.dataset.search.includes(term);
+      card.classList.toggle("hidden", !(matchQ && matchS));
+    });
+    document.querySelectorAll(".lane").forEach(lane => {
+      const visible = lane.querySelectorAll(".card:not(.hidden)").length;
+      const countEl = lane.querySelector(".lane-count");
+      const total = countEl.dataset.total;
+      countEl.textContent = visible == total ? total : visible + " / " + total;
+      lane.classList.toggle("is-empty", visible === 0);
+    });
+    const cutVisible = document.querySelectorAll("#cutGrid .card:not(.hidden)").length;
+    document.getElementById("cutCount").textContent =
+      (cutVisible === cutItems.length ? cutItems.length : cutVisible + " / " + cutItems.length) + " cut";
+  }
+
+  document.getElementById("filters").addEventListener("click", e => {
+    const btn = e.target.closest(".filter-btn");
+    if (!btn) return;
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeFilter = btn.dataset.filter;
+    applyFilters();
+  });
+  searchEl.addEventListener("input", applyFilters);
+
+  document.getElementById("scoreToggle").addEventListener("change", e => {
+    document.body.classList.toggle("show-scores", e.target.checked);
+  });
+  document.getElementById("expandToggle").addEventListener("change", e => {
+    document.querySelectorAll(".card").forEach(c => setOpen(c, e.target.checked));
+  });
+
+  applyFilters();
+</script>
+</body>
+</html>
